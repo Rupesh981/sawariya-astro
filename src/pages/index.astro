@@ -1,0 +1,173 @@
+---
+// Main Index Page - composes all sections
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import HomeCollection from '../components/HomeCollection.astro';
+import Team from '../components/Team.astro';
+import { packages } from '../data/content';
+import { tests } from '../data/content';
+import TestCard from '../components/TestCard.astro';
+import { team } from '../data/content';
+import { homeCollection } from '../data/content';
+import { contactInfo } from '../data/content';
+---
+
+<BaseLayout title="Sawariya Diagnostic - NABL Accredited Medical Laboratory" canonicalURL="/">
+  <Header />
+  
+  <main id="main-content" role="main">
+    <Hero />
+    <About />
+    <Services />
+    
+    <!-- Packages Preview -->
+    <section id="packages" class="py-20 lg:py-28 bg-white" aria-labelledby="packages-heading">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-12">
+          <span class="inline-block bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-sm font-medium mb-4">Health Packages</span>
+          <h2 id="packages-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+            Curated Health Packages
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Save up to 40% with our expert-designed packages for comprehensive health insights.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {packages.slice(0, 3).map((pkg, i) => (
+            <article class="relative bg-white p-8 rounded-2xl border border-teal-100 hover:shadow-xl transition-all duration-300" class:list={pkg.recommended ? 'ring-2 ring-teal-500' : ''}>
+              {pkg.recommended && (
+                <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                  Recommended
+                </div>
+              )}
+              {pkg.popular && !pkg.recommended && (
+                <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                  Most Popular
+                </div>
+              )}
+
+              <div class="mb-6">
+                <h3 class="text-xl font-bold text-gray-900 mb-2">{pkg.name}</h3>
+                <p class="text-gray-600 text-sm">{pkg.description}</p>
+              </div>
+
+              <div class="flex items-baseline gap-2 mb-6">
+                <span class="text-3xl font-extrabold text-gray-900">₹{pkg.price.toLocaleString()}</span>
+                <span class="text-gray-400 line-through">₹{pkg.originalPrice.toLocaleString()}</span>
+                <span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-1 rounded-full font-medium">
+                  {Math.round((1 - pkg.price / pkg.originalPrice) * 100)}% off
+                </span>
+              </div>
+
+              <ul class="space-y-2 mb-6" role="list">
+                {pkg.tests.slice(0, 5).map((test, ti) => (
+                  <li class="flex items-center gap-2 text-sm text-gray-600">
+                    <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                    <span>{test}</span>
+                  </li>
+                ))}
+                {pkg.tests.length > 5 && (
+                  <li class="flex items-center gap-2 text-sm text-gray-500">
+                    <span>+{pkg.tests.length - 5} more tests</span>
+                  </li>
+                )}
+              </ul>
+
+              <a 
+                href="/packages" 
+                class="w-full block text-center py-3.5 rounded-xl font-semibold transition-all"
+                class:list={pkg.recommended ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200'}
+              >
+                View Details
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <div class="text-center mt-10">
+          <a href="/packages" class="inline-flex bg-teal-600 text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-teal-700 transition-all shadow-lg shadow-teal-600/25">
+            View All Packages
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tests Preview -->
+    <section id="tests" class="py-20 lg:py-28 bg-gray-50" aria-labelledby="tests-heading">
+      <div class="container mx-auto px-6 lg:px-12">
+        <div class="text-center mb-12">
+          <span class="inline-block bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-sm font-medium mb-4">Available Tests</span>
+          <h2 id="tests-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+            Popular Diagnostic Tests
+          </h2>
+          <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+            Browse our most requested tests. <a href="/tests" class="text-teal-600 hover:underline font-medium">View all 86+ tests →</a>
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {tests.filter(t => t.popular).slice(0, 4).map(test => (
+            <TestCard test={test} />
+          ))}
+        </div>
+
+        <div class="text-center mt-10">
+          <a href="/tests" class="inline-flex border-2 border-teal-600 text-teal-600 px-8 py-4 rounded-xl font-semibold text-base hover:bg-teal-50 transition-all">
+            View All Tests
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <HomeCollection />
+    <Team />
+    
+    <!-- Contact CTA -->
+    <section id="contact" class="py-20 lg:py-28 bg-teal-800 text-white" aria-labelledby="contact-heading">
+      <div class="container mx-auto px-6 lg:px-12 text-center">
+        <h2 id="contact-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4">
+          Ready to Book Your Test?
+        </h2>
+        <p class="text-lg text-teal-200 max-w-2xl mx-auto mb-10">
+          Schedule a convenient time slot for home collection or lab visit. Our team will confirm within minutes.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a 
+            href={`https://wa.me/${contactInfo.whatsapp}?text=Hi%20Sawariya%20Diagnostic%2C%20I%20would%20like%20to%20book%20an%20appointment.`} 
+            target="_blank" 
+            rel="noopener noreferrer"
+            class="bg-white text-teal-700 px-8 py-4 rounded-xl font-semibold text-base hover:bg-teal-50 transition-all shadow-xl"
+          >
+            Book via WhatsApp
+          </a>
+          <a 
+            href="/contact" 
+            class="border-2 border-white text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-white/10 transition-all backdrop-blur-sm"
+          >
+            View All Contact Options
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+  
+  <Footer />
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding: 0 3rem;
+    }
+  }
+</style>

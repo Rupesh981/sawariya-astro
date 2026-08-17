@@ -1,0 +1,57 @@
+---
+// Services Section
+import { services } from '../data/content';
+---
+<section id="services" class="py-20 lg:py-28 bg-gray-50" aria-labelledby="services-heading">
+  <div class="container mx-auto px-6 lg:px-12">
+    <div class="text-center mb-16">
+      <span class="inline-block bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-sm font-medium mb-4">Our Services</span>
+      <h2 id="services-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+        Comprehensive Diagnostic Services
+      </h2>
+      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+        State-of-the-art laboratory facilities with automated analyzers and expert pathologists ensuring accurate results every time.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      {services.map((service, i) => (
+        <article class="bg-white p-8 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 border border-teal-100 group">
+          <div class="w-14 h-14 bg-teal-50 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-teal-600 group-hover:text-white transition-all duration-300">
+            {service.icon === 'microscope' && (
+              <svg class="w-7 h-7 text-teal-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20h4M5 16h14a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v10a1 1 0 001 1zm0-6h14M7 11h10M7 15h10" /></svg>
+            )}
+            {service.icon === 'flask-conical' && (
+              <svg class="w-7 h-7 text-teal-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104l-2.247 2.247a48.172 48.172 0 00-3.064 7.89 48.657 48.657 0 004.928 4.928c1.167.59 2.434.893 3.74.893h.007v-5.547M14.25 3.104v5.714a2.25 2.25 0 00.659 1.591l3.842 3.842M14.25 3.104l2.247 2.247a48.174 48.174 0 013.064 7.89 48.656 48.656 0 01-4.928 4.928c-1.167.59-2.434.893-3.74.893h-.007v-5.547" /></svg>
+            )}
+            {service.icon === 'shield' && (
+              <svg class="w-7 h-7 text-teal-600 group-hover:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+            )}
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">{service.title}</h3>
+          <p class="text-gray-600 mb-4 leading-relaxed">{service.description}</p>
+          <div class="flex items-center justify-between pt-4 border-t border-teal-100">
+            <span class="text-teal-600 font-semibold">{service.testsCount} tests available</span>
+            <a href="/tests" class="text-teal-600 hover:text-teal-700 font-medium text-sm flex items-center gap-1">
+              View all
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" /></svg>
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding: 0 3rem;
+    }
+  }
+</style>

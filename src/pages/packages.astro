@@ -1,0 +1,96 @@
+---
+// Packages Page
+import { packages } from '../data/content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Health Packages - Sawariya Diagnostic" canonicalURL="/packages/">
+  <section class="py-20 lg:py-28 bg-white" aria-labelledby="packages-heading">
+    <div class="container mx-auto px-6 lg:px-12">
+      <div class="text-center mb-12">
+        <span class="inline-block bg-teal-50 text-teal-700 px-4 py-2 rounded-full text-sm font-medium mb-4">Health Packages</span>
+        <h1 id="packages-heading" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-gray-900 mb-4">
+          Curated Health Packages
+        </h1>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+          Save up to 40% with our expert-designed packages. Each package combines related tests for comprehensive health insights.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {packages.map((pkg, i) => (
+          <article class="relative bg-white p-8 rounded-2xl border border-teal-100 hover:shadow-xl transition-all duration-300" class:list={pkg.recommended ? 'ring-2 ring-teal-500' : ''}>
+            {pkg.recommended && (
+              <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-teal-600 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                Recommended
+              </div>
+            )}
+            {pkg.popular && !pkg.recommended && (
+              <div class="absolute -top-3 right-6 bg-emerald-600 text-white text-xs px-3 py-1 rounded-full font-semibold">
+                Most Popular
+              </div>
+            )}
+
+            <div class="mb-6">
+              <h3 class="text-xl font-bold text-gray-900 mb-2">{pkg.name}</h3>
+              <p class="text-gray-600 text-sm">{pkg.description}</p>
+            </div>
+
+            <div class="flex items-baseline gap-2 mb-6">
+              <span class="text-3xl font-extrabold text-gray-900">₹{pkg.price.toLocaleString()}</span>
+              <span class="text-gray-400 line-through">₹{pkg.originalPrice.toLocaleString()}</span>
+              <span class="bg-emerald-50 text-emerald-700 text-xs px-2 py-1 rounded-full font-medium">
+                {Math.round((1 - pkg.price / pkg.originalPrice) * 100)}% off
+              </span>
+            </div>
+
+            <ul class="space-y-2 mb-6" role="list">
+              {pkg.tests.map((test, ti) => (
+                <li class="flex items-center gap-2 text-sm text-gray-600">
+                  <svg class="w-4 h-4 text-emerald-500 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20" aria-hidden="true"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+                  <span>{test}</span>
+                </li>
+              ))}
+            </ul>
+
+            <a 
+              href="/contact" 
+              class="w-full block text-center py-3.5 rounded-xl font-semibold transition-all"
+              class:list={pkg.recommended ? 'bg-teal-600 text-white hover:bg-teal-700' : 'bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200'}
+            >
+              Book Package
+            </a>
+          </article>
+        ))}
+      </div>
+
+      <!-- CTA -->
+      <div class="text-center mt-16">
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto mb-6">
+          Not sure which package is right for you? Contact us for a free consultation.
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <a href="/contact" class="bg-teal-600 text-white px-8 py-4 rounded-xl font-semibold text-base hover:bg-teal-700 transition-all shadow-lg shadow-teal-600/25">
+            Book Free Consultation
+          </a>
+          <a href="/tests" class="border-2 border-teal-600 text-teal-600 px-8 py-4 rounded-xl font-semibold text-base hover:bg-teal-50 transition-all">
+            View Individual Tests
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .container {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container {
+      padding: 0 3rem;
+    }
+  }
+</style>

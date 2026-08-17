@@ -1,0 +1,150 @@
+---
+// Base layout with SEO, meta tags, and loading state
+import type { AstroGlobal } from 'astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  canonicalURL?: string;
+  ogImage?: string;
+}
+
+const { title, description = 'Sawariya Diagnostic - NABL Accredited Medical Laboratory. Book home sample collection, health packages, and diagnostic tests online.', canonicalURL, ogImage = '/og-image.png' } = Astro.props;
+
+const siteUrl = 'https://Rupesh981.github.io';
+const fullUrl = canonicalURL ? `${siteUrl}${canonicalURL}` : siteUrl;
+const fullOgImage = `${siteUrl}${ogImage}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" media="print" onload="this.media='all'" />
+    
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={fullUrl} />
+    
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={fullUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={fullOgImage} />
+    <meta property="og:site_name" content="Sawariya Diagnostic" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={fullUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={fullOgImage} />
+    
+    <!-- JSON-LD Schema -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "DiagnosticLab",
+      "name": "Sawariya Diagnostic",
+      "description": "NABL Accredited Medical Laboratory",
+      "url": siteUrl,
+      "telephone": "+91-83076-33852",
+      "email": "sawariyadiagnostic@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Opposite Bus Stand",
+        "addressLocality": "Charkhi Dadri",
+        "addressRegion": "Haryana",
+        "postalCode": "127306",
+        "addressCountry": "IN"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 28.5971,
+        "longitude": 76.2678
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "07:00",
+          "closes": "20:00"
+        },
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": "Sunday",
+          "opens": "08:00",
+          "closes": "14:00"
+        }
+      ],
+      "priceRange": "₹100 - ₹3500",
+      "currenciesAccepted": "INR",
+      "paymentAccepted": "Cash, Credit Card, UPI, Insurance"
+    }, null, 2)} />
+  </head>
+  <body class="font-sans antialiased text-gray-900 bg-white">
+    <!-- Loading state - shown until JS loads -->
+    <div id="root" class="min-h-screen">
+      <div class="fixed inset-0 bg-gradient-to-br from-teal-800 to-teal-900 flex items-center justify-center z-50 transition-opacity duration-500" id="loading-screen" role="status" aria-label="Loading">
+        <div class="text-center text-white p-6">
+          <div class="w-12 h-12 border-4 border-white/30 border-t-white rounded-full animate-spin mx-auto mb-4"></div>
+          <p class="text-lg font-medium">Loading Sawariya Diagnostic...</p>
+        </div>
+      </div>
+      
+      <slot />
+    </div>
+
+    <!-- Hide loading screen -->
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', () => {
+        const loader = document.getElementById('loading-screen');
+        if (loader) {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.remove(), 500);
+        }
+      });
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  .animate-spin {
+    animation: spin 1s linear infinite;
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  
+  :focus-visible {
+    outline: 2px solid #0d9488;
+    outline-offset: 2px;
+  }
+  
+  ::selection {
+    background-color: #0d9488;
+    color: white;
+  }
+</style>
